@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUA trans — Transport & Logistique Espagne-France-Europe</title>
+  
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Configuration de Tailwind (Fonts, Thèmes, Animation) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0F172A',
+              orange: '#F97316',
+              'orange-light': '#FB923C'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          animation: {
+            'slide-up': 'slideUp 0.3s ease-out forwards',
+            'slide-down': 'slideDown 0.3s ease-out forwards',
+            'pulse-subtle': 'pulseSubtle 2s infinite'
+          },
+          keyframes: {
+            slideUp: {
+              '0%': { transform: 'translateY(15px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' }
+            },
+            slideDown: {
+              '0%': { transform: 'translateY(-15px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' }
+            },
+            pulseSubtle: {
+              '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+              '50%': { transform: 'scale(1.05)', opacity: '0.95' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Masquer la barre de défilement pour les zones épurées */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col justify-between transition-colors duration-300">
+
+  <!-- =========================================================================
+       BARRE DE NAVIGATION FIXE (HEADER)
+       ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="bg-brand-orange text-brand-blue dark:text-slate-950 w-10 h-10 rounded-xl flex items-center justify-center font-black text-xl shadow-lg shadow-brand-orange/20">
+          B
+        </div>
+        <div>
+          <span class="block font-display text-xl font-extrabold tracking-tight text-brand-blue dark:text-white">
+            BOUA <span class="text-brand-orange">trans</span>
+          </span>
+          <span class="block text-[9px] text-slate-500 dark:text-slate-400 font-mono tracking-widest uppercase">
+            Transport & Logistique
+          </span>
+        </div>
+      </a>
+
+      <!-- NAVIGATION DESKTOP -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#services" class="text-sm font-semibold hover:text-brand-orange transition-colors">Services</a>
+        <a href="#calculator" class="text-sm font-semibold hover:text-brand-orange transition-colors">Calculateur Devis</a>
+        <a href="#tracking" class="text-sm font-semibold hover:text-brand-orange transition-colors">Suivi Colis</a>
+        <a href="#bourse-fret" class="text-sm font-semibold hover:text-brand-orange transition-colors">Bourse de Fret</a>
+        <a href="#carrieres" class="text-sm font-semibold hover:text-brand-orange transition-colors">Recrutement</a>
+        <a href="#contact" class="text-sm font-semibold hover:text-brand-orange transition-colors">Contact</a>
+        
+        <!-- Séparateur vertical -->
+        <span class="h-5 w-px bg-slate-200 dark:bg-slate-700 mx-1"></span>
+
+        <!-- Bouton Dark/Light Mode -->
+        <button id="theme-toggle-desktop" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Changer de thème">
+          <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+          <i class="fa-solid fa-sun text-lg hidden dark:block text-amber-400"></i>
+        </button>
+
+        <a href="#calculator" class="bg-brand-orange hover:bg-brand-orange-light text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
+          Estimer un Devis
+        </a>
+      </nav>
+
+      <!-- NAVIGATION MOBILE TRIGGER -->
+      <div class="md:hidden flex items-center gap-2">
+        <button id="theme-toggle-mobile" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+          <i class="fa-solid fa-sun text-lg hidden dark:block text-amber-400"></i>
+        </button>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-brand-blue dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MENU DEROULANT MOBILE -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 animate-slide-down">
+      <div class="px-4 pt-2 pb-6 space-y-2 shadow-inner">
+        <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Services</a>
+        <a href="#calculator" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Calculateur Devis</a>
+        <a href="#tracking" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Suivi Colis</a>
+        <a href="#bourse-fret" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Bourse de Fret</a>
+        <a href="#carrieres" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Recrutement</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-brand-orange">Contact</a>
+        <a href="#calculator" class="mobile-nav-link block w-full text-center bg-brand-orange hover:bg-brand-orange-light text-white py-3 rounded-lg text-base font-bold shadow-md">
+          Estimer un Devis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ESPACEMENT DU HEADER FIXE -->
+  <div class="h-16 sm:h-20"></div>
+
+  <!-- =========================================================================
+       HERO SECTION (BANNIÈRE PRINCIPALE DYNAMIQUE)
+       ========================================================================= -->
+  <section class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white py-20 lg:py-32 overflow-hidden">
+    <!-- Overlay Visuel Minimaliste -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-500/10 via-transparent to-transparent"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- TEXTE HERO -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 dark:bg-slate-800/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-orange animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wide uppercase">Liaison Quotidienne Espagne — France — Europe</span>
+          </div>
+          
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+            Votre Fret Routier Secisé de <span class="text-brand-orange">Bout en Bout</span>.
+          </h1>
+          
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
+            BOUA trans est votre partenaire de confiance spécialisé dans le transit de palettes, colis et messagerie urgente. Des départs quotidiens et une traçabilité rigoureuse en temps réel.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#calculator" class="bg-brand-orange hover:bg-brand-orange-light text-brand-blue font-extrabold px-8 py-4 rounded-xl shadow-lg hover:shadow-brand-orange/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm sm:text-base">
+              Calculer un Devis Gratuit
+              <i class="fa-solid fa-calculator"></i>
+            </a>
+            <a href="#tracking" class="bg-white/10 hover:bg-white/15 text-white font-bold px-8 py-4 rounded-xl border border-white/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+              Suivre mon Colis
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- STATISTIQUES RAPIDES / CARTE DROITE -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 p-6 sm:p-8 space-y-6">
+            <h3 class="font-display font-bold text-lg text-brand-orange uppercase tracking-wider">Pourquoi BOUA trans ?</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="bg-brand-orange/10 p-3 rounded-xl text-brand-orange"><i class="fa-solid fa-truck-fast"></i></div>
+                <div>
+                  <h4 class="font-bold text-sm">Flotte Moderne et Réactive</h4>
+                  <p class="text-xs text-slate-400">Équipements adaptés aux réglementations européennes strictes.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="bg-brand-orange/10 p-3 rounded-xl text-brand-orange"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <h4 class="font-bold text-sm">Garantie & Assurance Intégrale</h4>
+                  <p class="text-xs text-slate-400">Protection totale contre les aléas de transport.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="bg-brand-orange/10 p-3 rounded-xl text-brand-orange"><i class="fa-solid fa-headset"></i></div>
+                <div>
+                  <h4 class="font-bold text-sm">Support Clientèle 24h/7</h4>
+                  <p class="text-xs text-slate-400">Dispatcher joignable à tout moment par téléphone et WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION NOS SERVICES
+       ========================================================================= -->
+  <section id="services" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Prestations Premium</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Nos Services Logistiques</h2>
+      <p class="text-slate-500 dark:text-slate-400">
+        Que vous soyez une entreprise (B2B) ou un particulier, nous mettons à votre disposition notre savoir-faire unique Espagne-France.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- SERVICE 1 -->
+      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/30 dark:shadow-none hover:border-brand-orange transition-all duration-300">
+        <div class="bg-brand-orange/10 text-brand-orange w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-bold mb-6">
+          <i class="fa-solid fa-box"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-3">Messagerie &amp; Colis</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+          Envoi sécurisé de petits colis ou de cartons à destination des grandes métropoles espagnoles et françaises. Prise en charge rapide.
+        </p>
+        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider">Suivi en ligne inclus</span>
+      </div>
+
+      <!-- SERVICE 2 -->
+      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/30 dark:shadow-none hover:border-brand-orange transition-all duration-300">
+        <div class="bg-brand-orange/10 text-brand-orange w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-bold mb-6">
+          <i class="fa-solid fa-pallet"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-3">Transport de Palettes (LTL/FTL)</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+          Groupage de palettes industrielles (chargement partiel) ou mise à disposition de camions complets pour vos flux de marchandises.
+        </p>
+        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider">Tarification dégressive</span>
+      </div>
+
+      <!-- SERVICE 3 -->
+      <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-100/30 dark:shadow-none hover:border-brand-orange transition-all duration-300">
+        <div class="bg-brand-orange/10 text-brand-orange w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-bold mb-6">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-3">Fret Express Urgent</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+          Une urgence absolue ? Notre équipe mobilise un véhicule dédié pour livrer vos chargements critiques en un temps record.
+        </p>
+        <span class="text-xs font-bold text-brand-orange uppercase tracking-wider">Liaisons en direct</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION SUIVI DE COLIS (TRACKING)
+       ========================================================================= -->
+  <section id="tracking" class="py-20 bg-slate-100 dark:bg-slate-900/50 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Traçabilité Absolue</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Suivi de votre Expédition</h2>
+        <p class="text-slate-500 dark:text-slate-400">
+          Entrez votre numéro de tracking pour localiser votre fret en temps réel sur nos axes Espagne - France.
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <!-- Barre de recherche -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+              <i class="fa-solid fa-barcode"></i>
+            </span>
+            <input 
+              type="text" 
+              id="tracking-input" 
+              placeholder="Ex: BT-8890-ES, BT-5512-FR..." 
+              value="BT-8890-ES"
+              class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3.5 text-sm font-semibold uppercase tracking-wider dark:text-white"
+            >
+          </div>
+          <button 
+            id="tracking-btn" 
+            class="bg-brand-orange hover:bg-brand-orange-light text-white font-bold px-8 py-3.5 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 text-sm"
+          >
+            Rechercher
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <!-- ZONE DES RÉSULTATS DYNAMIQUES -->
+        <div id="tracking-result-box" class="mt-8 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl hidden animate-slide-up">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Identifiant d'expédition</span>
+              <h3 id="res-id" class="font-display font-extrabold text-xl text-slate-900 dark:text-white uppercase tracking-wide"></h3>
+            </div>
+            <div class="flex gap-4">
+              <div class="text-left">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Date estimée</span>
+                <span id="res-eta" class="text-sm font-bold text-slate-700 dark:text-slate-300"></span>
+              </div>
+              <div class="text-left">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Statut</span>
+                <span id="res-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ligne de vie du colis -->
+          <div class="mt-8 space-y-8 relative before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800" id="res-steps-container">
+            <!-- Injecté dynamiquement par JavaScript -->
+          </div>
+
+        </div>
+
+        <!-- Erreur Tracking -->
+        <div id="tracking-error-box" class="mt-8 bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 p-6 rounded-3xl text-center hidden animate-slide-up">
+          <i class="fa-solid fa-circle-exclamation text-red-500 text-2xl mb-2"></i>
+          <p class="text-sm font-semibold text-red-700 dark:text-red-400">
+            Désolé, aucun colis ou expédition n'a été trouvé avec ce numéro de suivi.
+          </p>
+          <p class="text-xs text-red-500 dark:text-red-400/70 mt-1">
+            Veuillez vérifier la saisie ou contacter notre centre de dispatch.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION CALCULATEUR DE DEVIS & FIRESTORE
+       ========================================================================= -->
+  <section id="calculator" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Estimation Transparente</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Calculateur de Devis Logistique</h2>
+      <p class="text-slate-500 dark:text-slate-400">
+        Simulez instantanément le coût estimé de votre transport Espagne — France et envoyez votre demande d'affrètement.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- FORMULAIRE DE SIMULATION (7/12) -->
+      <form id="devis-form" class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl space-y-6">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Ville Départ -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pays / Ville de Départ</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                <i class="fa-solid fa-map-pin"></i>
+              </span>
+              <select id="calc-origin" class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3 text-sm font-semibold dark:text-white">
+                <option value="Madrid, Espagne">Madrid (Espagne)</option>
+                <option value="Barcelone, Espagne" selected>Barcelone (Espagne)</option>
+                <option value="Valence, Espagne">Valence (Espagne)</option>
+                <option value="Séville, Espagne">Séville (Espagne)</option>
+                <option value="Paris, France">Paris (France)</option>
+                <option value="Lyon, France">Lyon (France)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ville Arrivée -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pays / Ville d'Arrivée</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                <i class="fa-solid fa-map-pin"></i>
+              </span>
+              <select id="calc-destination" class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3 text-sm font-semibold dark:text-white">
+                <option value="Paris, France" selected>Paris (France)</option>
+                <option value="Lyon, France">Lyon (France)</option>
+                <option value="Marseille, France">Marseille (France)</option>
+                <option value="Lille, France">Lille (France)</option>
+                <option value="Barcelone, Espagne">Barcelone (Espagne)</option>
+                <option value="Madrid, Espagne">Madrid (Espagne)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Type de Marchandise -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Format du Fret</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </span>
+              <select id="calc-format" class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3 text-sm font-semibold dark:text-white">
+                <option value="colis" selected>Messagerie / Colis (&lt; 30kg)</option>
+                <option value="palette_standard">Palette Standard (80x120)</option>
+                <option value="palettes_multiples">Palettes Multiples (LTL)</option>
+                <option value="camion_complet">Camion Complet (FTL)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Poids global -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Poids Estimé (kg)</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                <i class="fa-solid fa-weight-hanging"></i>
+              </span>
+              <input type="number" id="calc-weight" value="25" min="1" max="24000" class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3 text-sm font-semibold dark:text-white">
+            </div>
+          </div>
+        </div>
+
+        <!-- Informations Contacts de l'Affréteur -->
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-4">
+          <h4 class="font-display font-bold text-sm text-slate-700 dark:text-slate-300">Vos Informations pour l'enregistrement Firestore</h4>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" id="calc-name" placeholder="Votre nom / Entreprise" required class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+            <input type="email" id="calc-email" placeholder="Votre adresse email" required class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="tel" id="calc-phone" placeholder="Téléphone (ex: +336000000)" required class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+            <input type="text" id="calc-notes" placeholder="Notes particulières (ex: hayon requis...)" class="w-full bg-slate-50 dark:bg-slate-950 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orange-light text-white font-extrabold py-4 rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+          Valider &amp; Envoyer ma demande
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+      </form>
+
+      <!-- PANNEAU DROIT DU DEVIS (5/12) -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-800 text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl space-y-6">
+        <h3 class="font-display font-bold text-xl text-brand-orange">Détails de l'Estimation</h3>
+        
+        <div class="space-y-4 font-mono text-xs text-slate-300">
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>Trajet :</span>
+            <span id="summary-route" class="text-white font-bold">Barcelone -> Paris</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>Format choisi :</span>
+            <span id="summary-format" class="text-white font-bold">Colis</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>Poids du fret :</span>
+            <span id="summary-weight" class="text-white font-bold">25 kg</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>Distance approx :</span>
+            <span id="summary-distance" class="text-white font-bold">~1040 km</span>
+          </div>
+          <div class="flex justify-between pb-2">
+            <span>TVA applicable (21%) :</span>
+            <span id="summary-tva" class="text-white font-bold">Calcul en cours...</span>
+          </div>
+        </div>
+
+        <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center space-y-2">
+          <span class="text-slate-400 text-xs font-semibold tracking-wider uppercase block">Estimation Tarif HT</span>
+          <div class="font-display font-black text-4xl sm:text-5xl text-brand-orange" id="calc-price-ht">0.00 €</div>
+          <span class="text-[10px] text-slate-400 block">Tarif estimé sous réserve de volumétrie et disponibilité de la flotte.</span>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-center flex items-center gap-3 text-left">
+          <i class="fa-solid fa-circle-check text-emerald-400 text-xl shrink-0"></i>
+          <p class="text-xs text-emerald-200">
+            En soumettant le formulaire, votre demande sera sauvegardée sur Firestore de Firebase et traitée par notre dispatcher sous 15 minutes.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION BOURSE DE FRET & ASSISTANT RECHERCHE IA
+       ========================================================================= -->
+  <section id="bourse-fret" class="py-20 bg-slate-100 dark:bg-slate-900/40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- En-tête de section -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Espace Transporteurs</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Bourse de Fret &amp; Assistant IA</h2>
+        <p class="text-slate-500 dark:text-slate-400">
+          Consultez nos opportunités de transport en temps réel et utilisez notre IA pour trouver les chargements adaptés à vos trajets.
+        </p>
+      </div>
+
+      <!-- Module 1: Assistant de Recherche IA (Chatbot) -->
+      <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl mb-12">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="bg-brand-orange/10 text-brand-orange w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Assistant Intelligent de Recherche</h3>
+            <p class="text-xs text-slate-400">Tapez votre recherche en langage naturel pour filtrer instantanément les chargements de la bourse de fret.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Barre de saisie IA -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <span class="absolute inset-y-0 left-4 flex items-center text-brand-orange">
+                <i class="fa-solid fa-microphone-lines"></i>
+              </span>
+              <input 
+                type="text" 
+                id="ai-search-input" 
+                placeholder="Ex: Je cherche un chargement de 10 tonnes au départ de Paris ou un frigo de Valence..." 
+                class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 focus:ring-2 focus:ring-brand-orange rounded-2xl pl-12 pr-4 py-3.5 text-sm font-semibold dark:text-white"
+              >
+            </div>
+            <button 
+              id="ai-search-btn" 
+              class="bg-brand-orange hover:bg-brand-orange-light text-white font-extrabold px-8 py-3.5 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 text-sm shrink-0"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              Analyse IA
+            </button>
+          </div>
+
+          <!-- Exemples de requêtes rapides -->
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <span class="text-xs text-slate-400 font-semibold">Exemples :</span>
+            <button class="ai-example-btn bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 hover:dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-800 transition-all">
+              "Chargement de 10 tonnes de Paris"
+            </button>
+            <button class="ai-example-btn bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 hover:dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-800 transition-all">
+              "Cherche camion frigo depuis Valence"
+            </button>
+            <button class="ai-example-btn bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 hover:dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-800 transition-all">
+              "Y a-t-il du fret à Vigo ?"
+            </button>
+          </div>
+
+          <!-- Zone de réponse dynamique de l'assistant IA -->
+          <div id="ai-response-container" class="hidden bg-slate-50 dark:bg-slate-950/60 p-4 sm:p-6 rounded-2xl border border-slate-100 dark:border-slate-800 animate-slide-up space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="bg-brand-orange text-white w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="space-y-1 flex-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">Analyse Smart-Search</span>
+                <p id="ai-response-text" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2: Tableau d'affichage de la Bourse de Fret -->
+      <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-slate-50 dark:border-slate-800/50 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="bg-emerald-500/10 text-emerald-500 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Offres de Transport Disponibles</h3>
+              <p class="text-xs text-slate-400">Mises à jour en direct par nos répartiteurs.</p>
+            </div>
+          </div>
+
+          <!-- Bouton ajouter une offre -->
+          <button id="add-fret-modal-btn" class="bg-brand-blue dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-plus"></i> Publier un chargement
+          </button>
+        </div>
+
+        <!-- Grille / Table des frets -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 font-bold">
+                <th class="py-3 px-2">Référence</th>
+                <th class="py-3 px-2">Chargement / Marchandise</th>
+                <th class="py-3 px-2">Itinéraire (Départ ➔ Arrivée)</th>
+                <th class="py-3 px-2 text-center">Poids / Volume</th>
+                <th class="py-3 px-2 text-center">Équipement requis</th>
+                <th class="py-3 px-2 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="fret-table-body" class="divide-y divide-slate-50 dark:divide-slate-800/50">
+              <!-- Injecté par JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL DE RÉSERVATION DE CHARGEMENT -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-slide-up relative">
+      <button id="close-booking-modal" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      
+      <div class="flex items-center gap-3 mb-6">
+        <div class="bg-brand-orange/10 text-brand-orange w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+          <i class="fa-solid fa-truck-ramp-box"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Postuler pour ce chargement</h3>
+          <p class="text-xs text-slate-400">Saisissez vos informations pour réserver l'affrètement.</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 dark:bg-slate-950/60 p-4 rounded-2xl mb-6 border border-slate-100 dark:border-slate-800 text-xs space-y-2">
+        <div class="flex justify-between"><span class="text-slate-400 font-bold">Réf Fret:</span> <span id="modal-fret-ref" class="font-mono font-bold dark:text-white"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400 font-bold">Détail:</span> <span id="modal-fret-title" class="font-bold dark:text-white"></span></div>
+        <div class="flex justify-between"><span class="text-slate-400 font-bold">Trajet:</span> <span id="modal-fret-route" class="font-bold text-brand-orange"></span></div>
+      </div>
+
+      <form id="booking-form" class="space-y-4">
+        <input type="hidden" id="booking-fret-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Nom de votre Société</label>
+            <input type="text" id="booking-company" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Transport Durand S.A.">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Téléphone de contact</label>
+            <input type="tel" id="booking-phone" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: +33 600 000">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Tarif proposé (€ HT)</label>
+            <input type="number" id="booking-price" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: 1200">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Disponibilité du Camion</label>
+            <input type="text" id="booking-truck" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Aujourd'hui, Demain...">
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orange-light text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-xs flex items-center justify-center gap-2">
+          Confirmer ma proposition
+          <i class="fa-solid fa-check-to-slot"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE PUBLICATION DE CHARGEMENT (FRET) -->
+  <div id="add-fret-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-slide-up relative">
+      <button id="close-add-fret-modal" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      
+      <div class="flex items-center gap-3 mb-6">
+        <div class="bg-brand-blue text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">
+          <i class="fa-solid fa-circle-plus"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Publier un chargement</h3>
+          <p class="text-xs text-slate-400">Ajoutez une offre de transport pour les transporteurs partenaires.</p>
+        </div>
+      </div>
+
+      <form id="add-fret-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Titre du chargement</label>
+            <input type="text" id="add-fret-title" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: 12 Palettes Fruits">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Date de chargement</label>
+            <input type="text" id="add-fret-date" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Immédiat, Demain...">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Ville de Départ</label>
+            <input type="text" id="add-fret-origin" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Valence, Espagne">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Ville d'Arrivée</label>
+            <input type="text" id="add-fret-destination" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Lyon, France">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Poids (tonnes / kg)</label>
+            <input type="text" id="add-fret-weight" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: 18 tonnes">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Camion requis (Tautliner / Frigo...)</label>
+            <input type="text" id="add-fret-truck" required class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 text-xs font-semibold dark:text-white" placeholder="ex: Frigo">
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orange-light text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-xs flex items-center justify-center gap-2">
+          Publier l'offre de Fret
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SECTION RECRUTEMENT & CARRIÈRES (OFFRES ET FORMULAIRE)
+       ========================================================================= -->
+  <section id="carrieres" class="py-20 bg-white dark:bg-slate-950 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- En-tête de section -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Rejoignez-nous</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Espace Carrières Conducteurs</h2>
+        <p class="text-slate-500 dark:text-slate-400">
+          BOUA trans grandit. Nous recrutons régulièrement des chauffeurs routiers rigoureux pour nos liaisons quotidiennes France-Espagne. Consultez nos offres et déposez votre candidature en ligne.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Liste des Offres d'emploi (7/12) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h3 class="font-display font-extrabold text-xl text-slate-800 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-briefcase text-brand-orange"></i>
+            Postes ouverts actuellement
+          </h3>
+
+          <!-- Offre 1 -->
+          <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-brand-orange transition-all duration-300 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h4 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Chauffeur Routier International SPL - Espagne/France (H/F)</h4>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-widest mt-0.5"><i class="fa-solid fa-location-dot text-brand-orange"></i> Départ : Yuncos, Tolède ou Madrid (ES)</p>
+              </div>
+              <span class="inline-flex self-start sm:self-center px-3 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-full text-xs font-bold shrink-0">
+                2 600 € - 3 200 € / mois
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Assurer le transport de marchandises générales (palette/frais) en lot complet ou partiel au départ de notre hub de Tolède vers les HUBs français (Paris, Lyon, Marseille). Matériel Scania S500 ou R450 récent, équipé tout confort.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+              <div class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-brand-orange mr-1.5"></i> Permis EC, FIMO/FCO, Carte conducteur active</div>
+              <div class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-brand-orange mr-1.5"></i> Expérience internationale de 2 ans requise</div>
+            </div>
+            <button class="apply-job-btn bg-brand-orange hover:bg-brand-orange-light text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-md text-xs flex items-center justify-center gap-2 w-full sm:w-auto cursor-pointer" data-job="Chauffeur Routier International SPL">
+              Postuler à cette offre <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Offre 2 -->
+          <div class="bg-slate-50 dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:border-brand-orange transition-all duration-300 space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h4 class="font-display font-extrabold text-lg text-slate-900 dark:text-white">Conducteur Routier Régional (H/F)</h4>
+                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-widest mt-0.5"><i class="fa-solid fa-location-dot text-brand-orange"></i> Secteur : Province de Tolède &amp; Madrid</p>
+              </div>
+              <span class="inline-flex self-start sm:self-center px-3 py-1 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-full text-xs font-bold shrink-0">
+                2 100 € - 2 400 € / mois
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Assurer les navettes inter-entrepôts locales, les enlèvements industriels réguliers et la préparation des départs internationaux autour de notre plateforme logistique principale. Repas à la maison presque tous les soirs !
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+              <div class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-brand-orange mr-1.5"></i> Permis C ou EC à jour</div>
+              <div class="text-slate-600 dark:text-slate-300"><i class="fa-solid fa-circle-check text-brand-orange mr-1.5"></i> Connaissance de la région centrale espagnole</div>
+            </div>
+            <button class="apply-job-btn bg-brand-orange hover:bg-brand-orange-light text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-md text-xs flex items-center justify-center gap-2 w-full sm:w-auto cursor-pointer" data-job="Conducteur Routier Régional">
+              Postuler à cette offre <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Formulaire de Candidature (5/12) -->
+        <div class="lg:col-span-5">
+          <div class="bg-gradient-to-br from-slate-900 to-brand-blue text-white p-6 sm:p-8 rounded-3xl border border-white/10 shadow-xl space-y-6">
+            <div class="space-y-2">
+              <h3 class="font-display font-extrabold text-xl text-brand-orange flex items-center gap-2">
+                <i class="fa-solid fa-file-signature"></i>
+                Candidature Express
+              </h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Remplissez les informations ci-dessous et déposez votre CV pour rejoindre l'équipe de BOUA trans.
+              </p>
+            </div>
+
+            <form id="career-form" class="space-y-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Poste visé</label>
+                <select id="apply-job-select" required class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white">
+                  <option value="Chauffeur Routier International SPL" class="bg-slate-900">Chauffeur Routier International SPL (H/F)</option>
+                  <option value="Conducteur Routier Régional" class="bg-slate-900">Conducteur Routier Régional (H/F)</option>
+                  <option value="Candidature Spontanée" class="bg-slate-900">Candidature Spontanée (Chauffeur / Dispatcher)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Nom complet</label>
+                <input type="text" id="apply-name" required placeholder="ex: Jean Dupont" class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Adresse email</label>
+                  <input type="email" id="apply-email" required placeholder="ex: contact@gmail.com" class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Téléphone mobile</label>
+                  <input type="tel" id="apply-phone" required placeholder="ex: +33 600 000" class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Années d'expérience professionnelle</label>
+                <input type="number" id="apply-exp" min="0" max="40" required placeholder="ex: 5" class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white">
+              </div>
+
+              <!-- Zone de dépot du CV -->
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Déposez votre CV (Format PDF / DOC)</label>
+                <div id="cv-dropzone" class="border-2 border-dashed border-white/20 hover:border-brand-orange/60 rounded-xl p-4 text-center cursor-pointer transition-colors space-y-1 bg-white/5">
+                  <i class="fa-solid fa-cloud-arrow-up text-brand-orange text-xl animate-bounce"></i>
+                  <p id="cv-filename" class="text-[10px] text-slate-300 font-bold">Glissez-déposez votre CV ici ou cliquez pour choisir</p>
+                  <p class="text-[8px] text-slate-500">Taille max : 5 Mo</p>
+                  <input type="file" id="cv-file-input" accept=".pdf,.doc,.docx" class="hidden">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Lettre d'accompagnement / Motivations (facultatif)</label>
+                <textarea id="apply-message" rows="3" placeholder="Présentez brièvement vos permis et motivations..." class="w-full bg-white/5 border border-white/10 focus:ring-2 focus:ring-brand-orange rounded-xl px-4 py-2.5 text-xs font-semibold text-white resize-none"></textarea>
+              </div>
+
+              <button type="submit" id="apply-submit-btn" class="w-full bg-brand-orange hover:bg-brand-orange-light text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 text-xs flex items-center justify-center gap-2">
+                Envoyer ma candidature
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION CONTACT ET COORDONNÉES
+       ========================================================================= -->
+  <section id="contact" class="py-20 bg-slate-100 dark:bg-slate-900 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- COORDONNÉES GLOBALES (5/12) -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Notre Hub Logistique</span>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900 dark:text-white">Prenez contact avec l'agence</h2>
+          <p class="text-slate-500 dark:text-slate-400">
+            Notre équipe est basée stratégiquement pour assurer des liaisons optimales entre la péninsule Ibérique et la France.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex gap-4 items-start">
+              <span class="bg-brand-orange/10 text-brand-orange w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-map-location-dot"></i></span>
+              <div>
+                <h4 class="font-bold text-sm">Adresse principale</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Calle de Alcala, Madrid, Espagne / Liaison d'affrètement nationale</p>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <span class="bg-brand-orange/10 text-brand-orange w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <h4 class="font-bold text-sm">Ligne d'affrètement directe</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">0034745006675 (Espagne &amp; International)</p>
+              </div>
+            </div>
+            <div class="flex gap-4 items-start">
+              <span class="bg-brand-orange/10 text-brand-orange w-10 h-10 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></span>
+              <div>
+                <h4 class="font-bold text-sm">Contact commercial email</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">bouadiakite@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULAIRE RAPIDE CONTACT (7/12) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xl space-y-4">
+          <h3 class="font-display font-bold text-lg">Envoyer un message au service client</h3>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="Votre nom complet" class="w-full bg-slate-50 dark:bg-slate-900 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+              <input type="email" placeholder="Adresse email" class="w-full bg-slate-50 dark:bg-slate-900 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white">
+            </div>
+            <textarea placeholder="Votre message ou question commerciale..." rows="4" class="w-full bg-slate-50 dark:bg-slate-900 border-0 focus:ring-2 focus:ring-brand-orange rounded-2xl px-4 py-3 text-sm font-semibold dark:text-white resize-none"></textarea>
+            <button id="simple-contact-btn" class="w-full bg-brand-blue hover:bg-slate-800 text-white font-bold py-3 rounded-2xl transition-all">
+              Envoyer mon message
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER ET COORDONNÉES
+       ========================================================================= -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-white/5 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="bg-brand-orange text-brand-blue w-8 h-8 rounded-lg flex items-center justify-center font-black text-md">
+            B
+          </div>
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">
+            BOUA <span class="text-brand-orange">trans</span>
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-sm">
+          Transit de palettes et transport de fret à haut rendement. La sécurité, le respect des délais et la confiance partagée.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-sm text-white mb-4">Liens rapides</h4>
+        <div class="flex flex-col gap-2 text-xs">
+          <a href="#services" class="hover:text-white transition-colors">Nos Services</a>
+          <a href="#calculator" class="hover:text-white transition-colors">Demander un Devis</a>
+          <a href="#tracking" class="hover:text-white transition-colors">Suivi Expédition</a>
+          <a href="#contact" class="hover:text-white transition-colors">Nous Contacter</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-sm text-white mb-4">Normes de Sécurité</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Flotte certifiée selon les normes européennes. Assurances de type CMR appliquées d'office à l'ensemble de nos transports routiers.
+        </p>
+        <p class="text-[10px] text-slate-500 mt-4">
+          &copy; 2026 BOUA trans. Tous droits réservés.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BOUTON FLOTTANT WHATSAPP AVEC MIN-TCHAT SIMULÉ
+       ========================================================================= -->
+  <div class="fixed bottom-6 right-6 z-50">
+    
+    <!-- Bouton Circulaire Vert -->
+    <button id="wa-toggle-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-105 hover:-translate-y-1 border-2 border-white relative">
+      <i class="fa-brands fa-whatsapp text-2xl"></i>
+      <!-- Badge de présence en ligne actif -->
+      <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-emerald-400 rounded-full border border-white animate-pulse"></span>
+    </button>
+
+    <!-- Bulle de chat WhatsApp interactive -->
+    <div id="wa-chat-box" class="hidden absolute bottom-20 right-0 bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700 w-[320px] sm:w-[350px] overflow-hidden animate-slide-up text-left">
+      <!-- En-tête -->
+      <div class="bg-emerald-600 text-white p-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold text-sm">
+              BT
+            </div>
+            <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 rounded-full border-2 border-emerald-600"></div>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">Dispatcher BOUA trans</h4>
+            <p class="text-[10px] text-emerald-100">En ligne • Répond généralement en 2 min</p>
+          </div>
+        </div>
+        <button id="wa-close-btn" class="p-1 rounded-full hover:bg-white/10 text-emerald-100 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Corps du Tchat (Fond WhatsApp sable) -->
+      <div class="bg-[#efeae2] dark:bg-slate-900 p-4 space-y-4 max-h-[180px] overflow-y-auto no-scrollbar">
+        <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none text-xs text-slate-700 dark:text-slate-300 max-w-[85%] shadow-sm">
+          <span class="font-bold text-[10px] text-emerald-600 block mb-1">Dispatcher Logistique</span>
+          Bonjour ! Je suis en ligne pour traiter vos demandes d'affrètement urgentes ou questions de transit entre l'Espagne et la France.
+          <span class="text-[8px] text-slate-400 block text-right mt-1">En ligne</span>
+        </div>
+      </div>
+
+      <!-- Saisie de message et Envoi vers wa.me -->
+      <div class="p-3 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 space-y-2">
+        <label class="block text-[10px] font-bold uppercase text-slate-400 px-1">Votre message à envoyer :</label>
+        <div class="flex gap-2">
+          <textarea id="wa-message-textarea" class="flex-1 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500 h-12 resize-none dark:bg-slate-900 dark:text-white" placeholder="Votre message..."></textarea>
+          <button id="wa-send-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white p-3 rounded-xl shadow-sm transition-colors flex items-center justify-center shrink-0 self-end">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </div>
+        <div class="text-center">
+          <span class="text-[9px] text-slate-400 block py-1">Le clic vous redirigera directement vers l'application WhatsApp.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       FIREBASE CDN SCRIPT INTEGRATION (SDK v9 standard compat)
+       ========================================================================= -->
+  <!-- Firebase App (Toujours requis en premier) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <!-- Firebase Cloud Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <!-- Firebase Cloud Storage -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+  <!-- =========================================================================
+       LOGIQUE JAVASCRIPT GLOBALE DE LA SINGLE PAGE APPLICATION
+       ========================================================================= -->
+  <script>
+    // ==========================================
+    // 1. CONFIGURATION DE FIREBASE (Firestore)
+    // ==========================================
+    // REMPLACEZ LES IDENTIFIANTS CI-DESSOUS PAR VOS PROPRES IDENTIFIANTS FIREBASE !
+    const firebaseConfig = {
+      apiKey: "VOTRE_API_KEY_ICI",
+      authDomain: "votre-projet.firebaseapp.com",
+      projectId: "votre-projet-id",
+      storageBucket: "votre-projet.appspot.com",
+      messagingSenderId: "VOTRE_MESSAGING_SENDER_ID",
+      appId: "VOTRE_APP_ID"
+    };
+
+    // Initialisation conditionnelle pour éviter les plantages si la clé n'est pas configurée
+    let db = null;
+    let storage = null;
+    try {
+      if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "VOTRE_API_KEY_ICI") {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        storage = firebase.storage();
+        console.log("Firebase Firestore et Storage initialisés avec succès !");
+      } else {
+        console.warn("Firebase n'est pas encore configuré de manière effective. Remplacer les valeurs dans les placeholders.");
+      }
+    } catch (e) {
+      console.error("Erreur d'initialisation de Firebase : ", e);
+    }
+
+    // ==========================================
+    // 2. BASE DE DONNÉES SIMULÉE DU SUIVI DE COLIS (TRACKING)
+    // ==========================================
+    const mockTrackings = {
+      "BT-8890-ES": {
+        id: "BT-8890-ES",
+        origin: "Madrid, Espagne",
+        destination: "Paris, France",
+        eta: "18 Juillet 2026, 17:00",
+        currentStatus: "transit",
+        steps: [
+          { date: "16 Juillet 2026, 08:30", message: "Enlèvement effectué chez l'expéditeur à Madrid", location: "Madrid HUB (ES)", state: "completed" },
+          { date: "17 Juillet 2026, 11:20", message: "Passage frontière et contrôle douanier", location: "Irun (FR/ES Border)", state: "completed" },
+          { date: "17 Juillet 2026, 10:30", message: "Expédition en cours d'acheminement autoroutier", location: "Axe Bordeaux - Poitiers (FR)", state: "active" },
+          { date: "18 Juillet 2026", message: "Arrivée prévue au centre de tri régional de Paris", location: "Paris HUB (FR)", state: "pending" }
+        ]
+      },
+      "BT-5512-FR": {
+        id: "BT-5512-FR",
+        origin: "Valence, Espagne",
+        destination: "Lyon, France",
+        eta: "Livré le 15 Juillet 2026",
+        currentStatus: "delivered",
+        steps: [
+          { date: "13 Juillet 2026, 09:15", message: "Enregistrement de l'envoi", location: "Valence HUB (ES)", state: "completed" },
+          { date: "14 Juillet 2026, 14:00", message: "En transit sur l'axe Barcelone", location: "Barcelone (ES)", state: "completed" },
+          { date: "15 Juillet 2026, 08:45", message: "Pris en charge pour livraison finale", location: "Lyon (FR)", state: "completed" },
+          { date: "15 Juillet 2026, 15:30", message: "Colis livré et émargé par le destinataire", location: "Lyon (FR)", state: "completed" }
+        ]
+      }
+    };
+
+    // ==========================================
+    // 3. GESTION DU THÈME SOMBRE / CLAIR
+    // ==========================================
+    const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+    function initTheme() {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('darkMode', 'false');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('darkMode', 'true');
+      }
+    }
+
+    themeToggleDesktop.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+    initTheme();
+
+    // ==========================================
+    // 4. MENU DE NAVIGATION MOBILE INTERACTIF
+    // ==========================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // ==========================================
+    // 5. MOTEUR DU SUIVI DE COLIS (TRACKING LOGIC)
+    // ==========================================
+    const trackingInput = document.getElementById('tracking-input');
+    const trackingBtn = document.getElementById('tracking-btn');
+    const resultBox = document.getElementById('tracking-result-box');
+    const errorBox = document.getElementById('tracking-error-box');
+
+    function handleTrackingSearch() {
+      const code = trackingInput.value.trim().toUpperCase();
+      if (!code) return;
+
+      const trackingData = mockTrackings[code];
+
+      if (trackingData) {
+        errorBox.classList.add('hidden');
+        resultBox.classList.remove('hidden');
+
+        // Remplir entête
+        document.getElementById('res-id').textContent = trackingData.id;
+        document.getElementById('res-eta').textContent = trackingData.eta;
+
+        // Badge Statut
+        const badge = document.getElementById('res-status-badge');
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ';
+        if (trackingData.currentStatus === 'transit') {
+          badge.classList.add('bg-blue-50', 'text-blue-600', 'dark:bg-blue-950/30', 'dark:text-blue-400');
+          badge.innerHTML = '<i class="fa-solid fa-truck-moving animate-bounce"></i> En Transit';
+        } else if (trackingData.currentStatus === 'delivered') {
+          badge.classList.add('bg-emerald-50', 'text-emerald-600', 'dark:bg-emerald-950/30', 'dark:text-emerald-400');
+          badge.innerHTML = '<i class="fa-solid fa-check-double"></i> Livré';
+        }
+
+        // Remplir étapes
+        const container = document.getElementById('res-steps-container');
+        container.innerHTML = '';
+
+        trackingData.steps.forEach((step) => {
+          const stepDiv = document.createElement('div');
+          stepDiv.className = 'flex gap-4 items-start relative z-10';
+
+          // Icône d'étape en fonction de l'état
+          let iconHtml = '';
+          if (step.state === 'completed') {
+            iconHtml = '<div class="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shadow-md"><i class="fa-solid fa-check text-sm"></i></div>';
+          } else if (step.state === 'active') {
+            iconHtml = '<div class="w-9 h-9 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold shadow-md animate-pulse-subtle"><i class="fa-solid fa-location-crosshairs text-sm"></i></div>';
+          } else {
+            iconHtml = '<div class="w-9 h-9 rounded-full bg-slate-200 text-slate-400 dark:bg-slate-800 flex items-center justify-center font-bold border border-slate-300 dark:border-slate-700"><i class="fa-solid fa-hourglass-start text-xs"></i></div>';
+          }
+
+          stepDiv.innerHTML = `
+            ${iconHtml}
+            <div>
+              <span class="block text-[10px] font-mono font-bold tracking-wide text-slate-400">${step.date}</span>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-slate-200 mt-0.5">${step.message}</h4>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 mt-1 uppercase tracking-wider">
+                <i class="fa-solid fa-location-dot"></i> ${step.location}
+              </span>
+            </div>
+          `;
+          container.appendChild(stepDiv);
+        });
+
+      } else {
+        resultBox.classList.add('hidden');
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    trackingBtn.addEventListener('click', handleTrackingSearch);
+    // Permettre la recherche lors de l'appui sur "Entrée" dans l'input
+    trackingInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleTrackingSearch();
+    });
+
+    // Déclencher une recherche par défaut à l'initialisation
+    handleTrackingSearch();
+
+
+    // ==========================================
+    // 6. CALCULATEUR DYNAMIQUE DE DEVIS LOGISTIQUE
+    // ==========================================
+    const originSelect = document.getElementById('calc-origin');
+    const destinationSelect = document.getElementById('calc-destination');
+    const formatSelect = document.getElementById('calc-format');
+    const weightInput = document.getElementById('calc-weight');
+
+    // Prix par km de base selon le format de fret choisi
+    const baseRates = {
+      colis: 0.15,               // 0.15€ / km
+      palette_standard: 0.45,    // 0.45€ / km
+      palettes_multiples: 0.95,  // 0.95€ / km
+      camion_complet: 1.80       // 1.80€ / km
+    };
+
+    // Distances arbitraires simplifiées entre couples de villes
+    const routesDistance = {
+      "Madrid -> Paris": 1275,
+      "Madrid -> Lyon": 1220,
+      "Madrid -> Marseille": 1100,
+      "Madrid -> Lille": 1500,
+      "Barcelone -> Paris": 1040,
+      "Barcelone -> Lyon": 640,
+      "Barcelone -> Marseille": 500,
+      "Barcelone -> Lille": 1260,
+      "Valence -> Paris": 1390,
+      "Valence -> Lyon": 1045,
+      "Valence -> Marseille": 900,
+      "Valence -> Lille": 1600,
+      "Séville -> Paris": 1730,
+      "Séville -> Lyon": 1680,
+      "Séville -> Marseille": 1560,
+      "Séville -> Lille": 1950,
+    };
+
+    function recalculateQuote() {
+      const origin = originSelect.value.split(',')[0];
+      const destination = destinationSelect.value.split(',')[0];
+      const format = formatSelect.value;
+      const weight = parseFloat(weightInput.value) || 1;
+
+      // Détermine la clé du trajet
+      const routeKey = `${origin} -> ${destination}`;
+      const routeKeyReverse = `${destination} -> ${origin}`;
+      let distance = routesDistance[routeKey] || routesDistance[routeKeyReverse] || 800; // 800km de secours
+
+      // Calcul du tarif HT de base
+      const multiplier = baseRates[format] || 0.15;
+      let priceHT = distance * multiplier;
+
+      // Majoration modérée en fonction du poids
+      if (format === 'colis') {
+        priceHT += (weight * 0.8);
+      } else if (format === 'palette_standard') {
+        priceHT += (weight * 0.15);
+      } else {
+        priceHT += (weight * 0.05);
+      }
+
+      // Formatage des textes de résumé à droite
+      document.getElementById('summary-route').textContent = `${origin} ➔ ${destination}`;
+      document.getElementById('summary-format').textContent = formatSelect.options[formatSelect.selectedIndex].text;
+      document.getElementById('summary-weight').textContent = `${weight} kg`;
+      document.getElementById('summary-distance').textContent = `~${distance} km`;
+
+      const tva = priceHT * 0.21;
+      document.getElementById('summary-tva').textContent = `${tva.toFixed(2)} €`;
+      document.getElementById('calc-price-ht').textContent = `${priceHT.toFixed(2)} €`;
+    }
+
+    // Abonnements aux événements pour mise à jour en temps réel
+    originSelect.addEventListener('change', recalculateQuote);
+    destinationSelect.addEventListener('change', recalculateQuote);
+    formatSelect.addEventListener('change', recalculateQuote);
+    weightInput.addEventListener('input', recalculateQuote);
+
+    // Premier calcul au chargement
+    recalculateQuote();
+
+
+    // ==========================================
+    // 7. EXPÉDITION DU DEVIS SUR FIRESTORE / FIREBASE
+    // ==========================================
+    const devisForm = document.getElementById('devis-form');
+
+    devisForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const devisData = {
+        name: document.getElementById('calc-name').value,
+        email: document.getElementById('calc-email').value,
+        phone: document.getElementById('calc-phone').value,
+        notes: document.getElementById('calc-notes').value,
+        origin: originSelect.value,
+        destination: destinationSelect.value,
+        format: formatSelect.value,
+        weight: parseFloat(weightInput.value),
+        estimatedPriceHT: document.getElementById('calc-price-ht').textContent,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      // Si Firebase est configuré et actif
+      if (db) {
+        db.collection("quotes").add(devisData)
+          .then((docRef) => {
+            alert(`Votre demande a été bien enregistrée dans la base de données Firestore ! ID de suivi : ${docRef.id}`);
+            devisForm.reset();
+            recalculateQuote();
+          })
+          .catch((error) => {
+            console.error("Erreur lors de la sauvegarde sur Firestore : ", error);
+            alert("Erreur technique de sauvegarde. Vos identifiants Firebase sont-ils corrects ?");
+          });
+      } else {
+        // Mode Simulation si Firebase n'est pas encore configuré
+        console.log("Envoi simulé sur Firestore (Firebase non configuré) :", devisData);
+        alert(`[Simulation Réussie] Demande validée !\nNom : ${devisData.name}\nTarif estimé : ${devisData.estimatedPriceHT}\n\nNote : Pour que cela s'enregistre réellement, configurez vos clés Firebase dans le code source de l'index_standalone.html.`);
+        devisForm.reset();
+        recalculateQuote();
+      }
+    });
+
+
+    // ==========================================
+    // 5. BASE DE DONNÉES INITIALE DE LA BOURSE DE FRET
+    // ==========================================
+    let defaultFreights = [
+      { id: "FRET-101", title: "Pièces Automobiles (Palettes)", origin: "Vigo, Espagne", destination: "Paris, France", weight: "12 tonnes", truck: "Tautliner", date: "Immédiat", status: "disponible" },
+      { id: "FRET-102", title: "Palettes de Fruits & Légumes (Frais)", origin: "Valence, Espagne", destination: "Lyon, France", weight: "18 tonnes", truck: "Frigo", date: "Demain", status: "disponible" },
+      { id: "FRET-103", title: "Colis Divers & Messagerie", origin: "Madrid, Espagne", destination: "Toulouse, France", weight: "2 tonnes", truck: "Fourgon", date: "Sous 48h", status: "disponible" }
+    ];
+
+    // ==========================================
+    // 6. GESTION DE LA BOURSE DE FRET ET DE SES MODALS
+    // ==========================================
+    function renderFreights(list) {
+      const tbody = document.getElementById('fret-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      list.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors border-b border-slate-100 dark:border-slate-800/40";
+        tr.innerHTML = `
+          <td class="py-3 px-2 font-mono font-bold text-slate-400">${item.id}</td>
+          <td class="py-3 px-2">
+            <div class="font-extrabold text-slate-800 dark:text-white">${item.title}</div>
+            <div class="text-[10px] text-slate-400">Date de départ : ${item.date}</div>
+          </td>
+          <td class="py-3 px-2 text-slate-600 dark:text-slate-300">
+            <span class="font-bold">${item.origin}</span> <i class="fa-solid fa-arrow-right-long text-brand-orange mx-1"></i> <span class="font-bold">${item.destination}</span>
+          </td>
+          <td class="py-3 px-2 text-center font-semibold dark:text-slate-200">${item.weight}</td>
+          <td class="py-3 px-2 text-center">
+            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/50">${item.truck}</span>
+          </td>
+          <td class="py-3 px-2 text-right">
+            ${item.status === 'disponible' 
+              ? `<button onclick="openBookingModal('${item.id}', '${item.title.replace(/'/g, "\\'")}', '${item.origin.replace(/'/g, "\\'")} ➔ ${item.destination.replace(/'/g, "\\'")}')" class="bg-brand-orange hover:bg-brand-orange-light text-white font-bold px-3 py-1.5 rounded-lg text-[11px] transition-all cursor-pointer">Postuler</button>`
+              : `<span class="px-2 py-1 bg-slate-200 dark:bg-slate-800 text-slate-400 rounded-lg text-[11px] font-bold">Réservé</span>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    const bookingModal = document.getElementById('booking-modal');
+    const closeBookingModal = document.getElementById('close-booking-modal');
+    const bookingForm = document.getElementById('booking-form');
+    
+    window.openBookingModal = function(id, title, route) {
+      document.getElementById('booking-fret-id').value = id;
+      document.getElementById('modal-fret-ref').innerText = id;
+      document.getElementById('modal-fret-title').innerText = title;
+      document.getElementById('modal-fret-route').innerText = route;
+      bookingModal.classList.remove('hidden');
+    }
+    
+    if (closeBookingModal) {
+      closeBookingModal.addEventListener('click', () => {
+        bookingModal.classList.add('hidden');
+        bookingForm.reset();
+      });
+    }
+    
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fretId = document.getElementById('booking-fret-id').value;
+        const company = document.getElementById('booking-company').value;
+        const phone = document.getElementById('booking-phone').value;
+        const price = document.getElementById('booking-price').value;
+        const truck = document.getElementById('booking-truck').value;
+        
+        const proposalData = {
+          fretId,
+          company,
+          phone,
+          proposedPriceHT: parseFloat(price),
+          truckAvailability: truck,
+          submittedAt: new Date().toISOString()
+        };
+        
+        if (db) {
+          db.collection("candidatures_fret").add(proposalData)
+            .then(() => {
+              alert("Votre proposition d'affrètement a bien été enregistrée sur Firebase Firestore ! Notre équipe va étudier votre offre.");
+              // Mettre à jour localement
+              const index = defaultFreights.findIndex(f => f.id === fretId);
+              if (index !== -1) {
+                defaultFreights[index].status = "reserve";
+                renderFreights(defaultFreights);
+              }
+              bookingModal.classList.add('hidden');
+              bookingForm.reset();
+            })
+            .catch(err => {
+              console.error("Erreur d'enregistrement : ", err);
+              alert("Une erreur s'est produite lors de l'enregistrement de votre offre.");
+            });
+        } else {
+          console.log("Envoi de proposition simulé (Firebase non configuré) :", proposalData);
+          alert(`[Simulation réussie] Proposition d'affrètement validée pour la société ${company} !\nMontant proposé : ${price} € HT\nLe fret est marqué comme réservé pour la simulation.`);
+          const index = defaultFreights.findIndex(f => f.id === fretId);
+          if (index !== -1) {
+            defaultFreights[index].status = "reserve";
+            renderFreights(defaultFreights);
+          }
+          bookingModal.classList.add('hidden');
+          bookingForm.reset();
+        }
+      });
+    }
+
+    const addFretModal = document.getElementById('add-fret-modal');
+    const addFretModalBtn = document.getElementById('add-fret-modal-btn');
+    const closeAddFretModal = document.getElementById('close-add-fret-modal');
+    const addFretForm = document.getElementById('add-fret-form');
+    
+    if (addFretModalBtn) {
+      addFretModalBtn.addEventListener('click', () => {
+        addFretModal.classList.remove('hidden');
+      });
+    }
+    
+    if (closeAddFretModal) {
+      closeAddFretModal.addEventListener('click', () => {
+        addFretModal.classList.add('hidden');
+        addFretForm.reset();
+      });
+    }
+    
+    if (addFretForm) {
+      addFretForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('add-fret-title').value;
+        const date = document.getElementById('add-fret-date').value;
+        const origin = document.getElementById('add-fret-origin').value;
+        const destination = document.getElementById('add-fret-destination').value;
+        const weight = document.getElementById('add-fret-weight').value;
+        const truck = document.getElementById('add-fret-truck').value;
+        
+        const nextId = "FRET-" + (101 + defaultFreights.length);
+        const newFret = {
+          id: nextId,
+          title,
+          origin,
+          destination,
+          weight,
+          truck,
+          date,
+          status: "disponible"
+        };
+        
+        if (db) {
+          db.collection("fret").add(newFret)
+            .then(() => {
+              alert("Le nouveau chargement a été enregistré avec succès dans la collection 'fret' sur Firestore !");
+              defaultFreights.unshift(newFret);
+              renderFreights(defaultFreights);
+              addFretModal.classList.add('hidden');
+              addFretForm.reset();
+            })
+            .catch(err => {
+              console.error(err);
+              alert("Erreur technique d'enregistrement du fret sur Firebase.");
+            });
+        } else {
+          console.log("Nouveau fret simulé (Firebase non configuré) :", newFret);
+          alert(`[Simulation réussie] Fret publié avec succès !\nRéf : ${nextId}\nDépart : ${origin} -> Arrivée : ${destination}`);
+          defaultFreights.unshift(newFret);
+          renderFreights(defaultFreights);
+          addFretModal.classList.add('hidden');
+          addFretForm.reset();
+        }
+      });
+    }
+
+    // ==========================================
+    // 7. ASSISTANT DE RECHERCHE IA (CHATBOT)
+    // ==========================================
+    const VOTRE_CLE_API_IA = ""; // Remplir avec votre clé API Gemini pour activer l'analyse IA réelle !
+    const aiSearchBtn = document.getElementById('ai-search-btn');
+    const aiSearchInput = document.getElementById('ai-search-input');
+    const aiResponseContainer = document.getElementById('ai-response-container');
+    const aiResponseText = document.getElementById('ai-response-text');
+    
+    // Boutons d'exemples rapides
+    document.querySelectorAll('.ai-example-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        aiSearchInput.value = btn.innerText.replace(/"/g, "").trim();
+        handleAiSearch();
+      });
+    });
+    
+    if (aiSearchBtn) {
+      aiSearchBtn.addEventListener('click', handleAiSearch);
+    }
+    
+    async function handleAiSearch() {
+      const query = aiSearchInput.value.trim();
+      if (!query) return;
+      
+      aiResponseContainer.classList.remove('hidden');
+      aiResponseText.innerHTML = `<span class="flex items-center gap-2 font-bold text-slate-400"><i class="fa-solid fa-circle-notch animate-spin text-brand-orange"></i> Analyse de votre demande logistique par BOUA AI...</span>`;
+      
+      const normalizedQuery = query.toLowerCase();
+      let matchOrigin = "";
+      let matchWeight = "";
+      let matchTruck = "";
+      
+      if (normalizedQuery.includes("paris")) matchOrigin = "Paris";
+      else if (normalizedQuery.includes("valence") || normalizedQuery.includes("valencia")) matchOrigin = "Valence";
+      else if (normalizedQuery.includes("vigo")) matchOrigin = "Vigo";
+      else if (normalizedQuery.includes("madrid")) matchOrigin = "Madrid";
+      else if (normalizedQuery.includes("lyon")) matchOrigin = "Lyon";
+      else if (normalizedQuery.includes("toulouse")) matchOrigin = "Toulouse";
+      
+      const weightMatch = normalizedQuery.match(/(\d+)\s*(tonnes|t|tonne|kg)/);
+      if (weightMatch) {
+        matchWeight = weightMatch[1] + " " + weightMatch[2];
+      }
+      
+      if (normalizedQuery.includes("frigo") || normalizedQuery.includes("réfrigéré")) matchTruck = "Frigo";
+      else if (normalizedQuery.includes("tautliner") || normalizedQuery.includes("bâché")) matchTruck = "Tautliner";
+      else if (normalizedQuery.includes("fourgon")) matchTruck = "Fourgon";
+      
+      let filtered = defaultFreights.filter(fret => {
+        let matches = true;
+        if (matchOrigin) {
+          matches = matches && (fret.origin.toLowerCase().includes(matchOrigin.toLowerCase()) || fret.destination.toLowerCase().includes(matchOrigin.toLowerCase()));
+        }
+        if (matchTruck) {
+          matches = matches && fret.truck.toLowerCase().includes(matchTruck.toLowerCase());
+        }
+        return matches;
+      });
+      
+      let localExplanation = "";
+      if (filtered.length > 0) {
+        localExplanation = `J'ai trouvé **${filtered.length} chargement(s)** correspondant à votre trajet ou critère d'équipement (${matchOrigin || "Tout départ"}, ${matchTruck || "Tous camions"}). Les résultats ont été mis à jour ci-dessous.`;
+        renderFreights(filtered);
+      } else {
+        localExplanation = `Je comprends votre recherche : *"Envoi ${matchWeight || ""} par camion ${matchTruck || "standard"} depuis/vers ${matchOrigin || "votre région"}"*. Malheureusement, aucun chargement en bourse de fret ne correspond exactement aujourd'hui. N'hésitez pas à publier une offre de camion disponible via le bouton WhatsApp !`;
+        renderFreights(defaultFreights);
+      }
+      
+      if (VOTRE_CLE_API_IA && VOTRE_CLE_API_IA !== "VOTRE_CLE_API_IA_ICI" && VOTRE_CLE_API_IA !== "") {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${VOTRE_CLE_API_IA}`;
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Agis en tant qu'assistant de recherche IA expert en logistique pour BOUA trans. L'utilisateur est un transporteur qui cherche des marchandises. 
+La liste actuelle des chargements disponibles dans notre bourse de fret est la suivante : ${JSON.stringify(defaultFreights)}.
+L'utilisateur formule la requête naturelle suivante : "${query}".
+Rédige une réponse fluide et polie en français d'environ 3-4 lignes pour analyser sa demande, extraire ses besoins (poids, origine, destination, équipement requis), lui dire si nous avons des frets correspondants et lui souhaiter bonne route.`
+                }]
+              }]
+            })
+          });
+          
+          const data = await response.json();
+          if (data.candidates && data.candidates[0].content.parts[0].text) {
+            let aiText = data.candidates[0].content.parts[0].text;
+            aiText = aiText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            aiText = aiText.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            aiResponseText.innerHTML = aiText;
+          } else {
+            aiResponseText.innerHTML = `${localExplanation} <br><span class="text-[10px] text-amber-500 block mt-2"><i class="fa-solid fa-circle-info"></i> Note : L'API Gemini a répondu mais le format est inattendu. Affichage de l'analyse locale.</span>`;
+          }
+        } catch (err) {
+          console.error("Erreur Gemini API : ", err);
+          aiResponseText.innerHTML = `${localExplanation} <br><span class="text-[10px] text-red-400 block mt-2"><i class="fa-solid fa-triangle-exclamation"></i> Note : Erreur de connexion à l'API Gemini. Affichage des filtres locaux.</span>`;
+        }
+      } else {
+        setTimeout(() => {
+          const formattedExplanation = localExplanation.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+          aiResponseText.innerHTML = `${formattedExplanation} <br><span class="text-[10px] text-slate-400 block mt-2"><i class="fa-solid fa-plug-circle-exclamation"></i> Mode Simulation IA actif. Pour activer l'IA réelle (Gemini), insérez votre clé API dans la variable <code>VOTRE_CLE_API_IA</code>.</span>`;
+        }, 800);
+      }
+    }
+
+    // ==========================================
+    // 8. RECRUTEMENT : FORMULAIRE ET GLISSER-DÉPOSER CV
+    // ==========================================
+    const cvDropzone = document.getElementById('cv-dropzone');
+    const cvFileInput = document.getElementById('cv-file-input');
+    const cvFilename = document.getElementById('cv-filename');
+    let uploadedCVFile = null;
+    
+    if (cvDropzone) {
+      cvDropzone.addEventListener('click', () => {
+        cvFileInput.click();
+      });
+      
+      cvDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        cvDropzone.classList.add('border-brand-orange', 'bg-brand-orange/5');
+      });
+      
+      cvDropzone.addEventListener('dragleave', () => {
+        cvDropzone.classList.remove('border-brand-orange', 'bg-brand-orange/5');
+      });
+      
+      cvDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        cvDropzone.classList.remove('border-brand-orange', 'bg-brand-orange/5');
+        if (e.dataTransfer.files.length > 0) {
+          handleCVFileSelection(e.dataTransfer.files[0]);
+        }
+      });
+    }
+    
+    if (cvFileInput) {
+      cvFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          handleCVFileSelection(e.target.files[0]);
+        }
+      });
+    }
+    
+    function handleCVFileSelection(file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Le fichier est trop volumineux (max 5 Mo).");
+        return;
+      }
+      uploadedCVFile = file;
+      cvFilename.innerHTML = `<span class="text-emerald-500 font-extrabold"><i class="fa-solid fa-circle-check"></i> Fichier sélectionné : ${file.name}</span>`;
+    }
+    
+    document.querySelectorAll('.apply-job-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const jobName = btn.getAttribute('data-job');
+        document.getElementById('apply-job-select').value = jobName;
+        document.getElementById('carrieres').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    
+    const careerForm = document.getElementById('career-form');
+    if (careerForm) {
+      careerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const job = document.getElementById('apply-job-select').value;
+        const name = document.getElementById('apply-name').value;
+        const email = document.getElementById('apply-email').value;
+        const phone = document.getElementById('apply-phone').value;
+        const exp = document.getElementById('apply-exp').value;
+        const message = document.getElementById('apply-message').value;
+        
+        if (!uploadedCVFile) {
+          alert("Veuillez déposer ou sélectionner votre CV (fichier PDF ou Word) avant de soumettre.");
+          return;
+        }
+        
+        const candidatureData = {
+          job,
+          name,
+          email,
+          phone,
+          experienceYears: parseInt(exp),
+          message,
+          cvUrl: "",
+          submittedAt: new Date().toISOString()
+        };
+        
+        const submitBtn = document.getElementById('apply-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> Envoi en cours...`;
+        
+        if (storage && db) {
+          const storageRef = firebase.storage().ref();
+          const cvRef = storageRef.child('cvs/' + Date.now() + '_' + uploadedCVFile.name);
+          
+          cvRef.put(uploadedCVFile)
+            .then(snapshot => {
+              console.log('CV uploader avec succès vers Firebase Storage !');
+              return snapshot.ref.getDownloadURL();
+            })
+            .then(downloadURL => {
+              candidatureData.cvUrl = downloadURL;
+              return db.collection("candidatures").add(candidatureData);
+            })
+            .then(() => {
+              alert("Votre candidature a bien été enregistrée ! Votre CV a été téléversé vers Firebase Storage et les informations insérées dans Firestore.");
+              resetCareerForm();
+            })
+            .catch(err => {
+              console.error(err);
+              alert("Une erreur est survenue lors du téléversement du CV ou de l'enregistrement de la candidature sur Firebase.");
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `Envoyer ma candidature <i class="fa-solid fa-paper-plane"></i>`;
+            });
+        } else {
+          setTimeout(() => {
+            candidatureData.cvUrl = `https://storage.googleapis.com/simulation-bucket/cvs/${Date.now()}_${uploadedCVFile.name}`;
+            console.log("Candidature simulée (Firebase non configuré) :", candidatureData);
+            alert(`[Simulation Réussie] Candidature envoyée !\nNom : ${name}\nPoste : ${job}\nCV : ${uploadedCVFile.name} (simulé téléversé)\n\nNote : Connectez vos identifiants Firebase dans le code source pour faire fonctionner le stockage réel.`);
+            resetCareerForm();
+          }, 1500);
+        }
+      });
+    }
+    
+    function resetCareerForm() {
+      if (careerForm) careerForm.reset();
+      uploadedCVFile = null;
+      cvFilename.innerText = "Glissez-deposez votre CV ici ou cliquez pour choisir";
+      const submitBtn = document.getElementById('apply-submit-btn');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `Envoyer ma candidature <i class="fa-solid fa-paper-plane"></i>`;
+      }
+    }
+    
+    // Initialiser la bourse de fret au chargement
+    renderFreights(defaultFreights);
+
+
+    // ==========================================
+    // 9. TCHAT ET BOUTON FLOUTANT WHATSAPP DIRECT
+    // ==========================================
+    const waToggleBtn = document.getElementById('wa-toggle-btn');
+    const waChatBox = document.getElementById('wa-chat-box');
+    const waCloseBtn = document.getElementById('wa-close-btn');
+    const waSendBtn = document.getElementById('wa-send-btn');
+    const waMessageTextarea = document.getElementById('wa-message-textarea');
+
+    // Message pré-rempli par défaut
+    const defaultWaMessage = "Bonjour BOUA trans, je souhaiterais réserver un transport urgent de fret au départ de l'Espagne...";
+    waMessageTextarea.value = defaultWaMessage;
+
+    waToggleBtn.addEventListener('click', () => {
+      waChatBox.classList.toggle('hidden');
+    });
+
+    waCloseBtn.addEventListener('click', () => {
+      waChatBox.classList.add('hidden');
+    });
+
+    waSendBtn.addEventListener('click', () => {
+      const text = waMessageTextarea.value.trim();
+      if (!text) return;
+
+      const encodedText = encodeURIComponent(text);
+      // Redirection officielle vers l'API de contact WhatsApp
+      const whatsappUrl = `https://wa.me/34745006675?text=${encodedText}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      
+      waChatBox.classList.add('hidden');
+    });
+
+    // Gestion du bouton simple contact
+    document.getElementById('simple-contact-btn').addEventListener('click', () => {
+      alert("Merci pour votre message ! Notre service client reviendra vers vous par email très prochainement.");
+    });
+  </script>
+</body>
+</html>

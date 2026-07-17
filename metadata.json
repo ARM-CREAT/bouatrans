@@ -1,0 +1,6 @@
+{
+  "name": "BOUA Trans",
+  "description": "Plateforme moderne de transport et logistique pour l'entreprise BOUA Trans, incluant un calculateur de devis dynamique, un suivi de colis et la présentation de nos services logistiques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

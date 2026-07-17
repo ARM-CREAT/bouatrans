@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-blue: #0b3156;
+  --color-brand-blue-light: #154573;
+  --color-brand-orange: #f27c22;
+  --color-brand-orange-light: #ff913b;
+}
+
+/* Styles globaux personnalisés pour l'accessibilité et les animations */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Styles pour les commentaires d'apprentissage demandés par l'utilisateur */
+.highlight-comment {
+  border-left: 4px solid var(--color-brand-orange);
+  background-color: rgba(242, 124, 34, 0.05);
+}

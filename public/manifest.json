@@ -1,0 +1,22 @@
+{
+  "short_name": "BOUA Trans",
+  "name": "BOUA Trans - Transport & Logistique",
+  "description": "Plateforme moderne de transport et logistique de BOUA Trans entre l'Espagne, la France et l'Europe.",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/192/truck.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://img.icons8.com/color/512/truck.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0b3156",
+  "theme_color": "#f27c22",
+  "display": "standalone",
+  "orientation": "portrait"
+}
